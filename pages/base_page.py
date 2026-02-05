@@ -1,0 +1,36 @@
+#import allure
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.common.by import By
+
+
+TIMEOUT = 20
+
+class BasePage:
+    def __init__(self, driver):
+        self.driver = driver
+
+    @property
+    def url(self):
+        return self.driver.current_url
+    
+    def wait_for_element(self, locator, timeout=TIMEOUT):
+        return WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
+     
+    def scroll_to_element(self, locator, timeout=TIMEOUT):
+        element = self.wait_for_element(locator, timeout)
+        self.driver.execute_script("arguments[0].scrollIntoView();", element)
+
+    def click_on_element(self, locator, timeout=TIMEOUT):
+        self.wait_for_element(locator, timeout)
+        self.driver.find_element(*locator).click()
+
+
+    def get_text_on_element(self, locator, timeout=TIMEOUT):
+        element = self.wait_for_element(locator, timeout)
+        return element.text
+    
+    def get_text_from_p_element(self, locator):
+        self.wait_for_element(locator)
+        p_element = self.driver.find_element(*locator).find_element(By.TAG_NAME, 'p')
+        return p_element.text
