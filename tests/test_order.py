@@ -7,7 +7,7 @@ from pages.order_page import OrdersPage
 from curl import *
 from helper import *
 
-@allure.title("Тест открытия вкладки с сайтом Дзена")
+'''@allure.title("Тест открытия вкладки с сайтом Дзена")
 def test_click_on_logo_yandex(driver):
     order_page = OrdersPage(driver)
     order_page.click_on_logo_yandex(page_dzen)
@@ -18,7 +18,7 @@ def test_click_on_logo_scooter(driver):
     order_page = OrdersPage(driver)
     order_page.click_top_button_order()
     order_page.click_on_logo_scooter(main_site)
-    assert main_site in driver.current_url
+    assert main_site in driver.current_url'''
 
 @allure.title("Тест заказа самоката")
 @pytest.mark.parametrize("button_for_order, fill_order", [

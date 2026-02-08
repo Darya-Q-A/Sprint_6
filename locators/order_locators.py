@@ -13,6 +13,7 @@ class OrderLocators:
     
     #поле когда привезти самокат
     DATE = (By.XPATH, "//input[@placeholder='* Когда привезти самокат']") #поле срок аренды
+    CALENDAR_CLOSE = (By.XPATH, "//div[contains(@class, 'Order_Form')]") #для закрытия календаря (клик мимо календаря)
     RENTAL_PERIOD = (By.CLASS_NAME, "Dropdown-control") 
     CHOICE_RENTAL_PERIOD_ONE_DAY = (By.XPATH, "//div[@class='Dropdown-option' and text()='сутки']") #выбор срока аренды 1 сутки (из выпадающего списка)
     CHOICE_RENTAL_PERIOD_FIVE_DAY = (By.XPATH, "//div[@class='Dropdown-option' and text()='пятеро суток']") #выбор срока аренды 5 суток (из выпадающего списка)

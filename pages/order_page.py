@@ -43,11 +43,7 @@ class OrdersPage(BasePage):
 
     @allure.step("закрыть календарь")
     def close_calendar(self):
-        try:
-            self.driver.find_element(By.TAG_NAME, 'body').click()
-        except:
-            pass
-
+        self.click_on_element(OrderLocators.CALENDAR_CLOSE) # Кликаем по элементу формы вне календаря
        
     @allure.step("Заполнить форму заказа (для кого первая часть формы)")
     def fill_order_form(self, name, surname, address, metro_locator, phone):
