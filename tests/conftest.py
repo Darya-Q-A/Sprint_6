@@ -15,6 +15,7 @@ def driver():
     options.add_argument("--height=900")
     #options.headless = True
     browser = webdriver.Firefox(options=options)
+    #browser = webdriver.Edge() #это на случай, если у вас тоже после вопроса о желании заказать нет модального окна об успешном заказе
     browser.get(main_site)
    
     #закрываем окно с печеньками
