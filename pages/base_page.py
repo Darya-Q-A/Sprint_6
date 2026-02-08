@@ -17,10 +17,6 @@ class BasePage:
     #@allure.step("Подождать видимости элемента")
     def wait_for_element(self, locator, timeout=TIMEOUT):
         return WebDriverWait(self.driver, timeout).until(EC.visibility_of_element_located(locator))
-    
-    #@allure.step("Подождать кликабельности элемента")
-    def wait_for_element_click(self, locator, timeout=TIMEOUT):
-        return WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))
 
     #@allure.step("Скролл до элемента") 
     def scroll_to_element(self, locator, timeout=TIMEOUT):

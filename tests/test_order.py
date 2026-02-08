@@ -4,7 +4,6 @@ from selenium.webdriver.firefox.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from locators.order_locators import OrderLocators
-from locators.main_page_locators import MainPageLocators
 from selenium.webdriver.support.ui import WebDriverWait
 from pages.order_page import OrdersPage
 from curl import *

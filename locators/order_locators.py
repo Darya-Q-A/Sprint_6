@@ -26,10 +26,8 @@ class OrderLocators:
 
     ORDER_WINDOW = (By.CSS_SELECTOR, "div.Order_Modal__YZ-d3") # окно Хотите оформить заказ?
     YES_BUTTON = (By.XPATH, "//button[text()='Да']") # кнопка "Да" в окне Хотите оформить заказ?
-    SUCCESSFUL_ORDER = (By.XPATH, "//button[text()='Посмотреть статус']") # кнопка посмотреть заказ в окне Заказ оформлен
+    SUCCESSFUL_ORDER = (By.CSS_SELECTOR, "div.Order_ModalHeader__3FDaJ") # кнопка посмотреть заказ в окне Заказ оформлен
     
-    OVERLAY = (By.CSS_SELECTOR, ".Order_Overlay__3KW-T") #локатор для скрытия этого *** класса
-
     Window_COOKIE = (By.ID, "rcc-confirm-button") # кнопка "да,все привыкли" в окне про печеньки
    
 

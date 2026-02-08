@@ -2,7 +2,6 @@
 import pytest
 from selenium.webdriver.firefox.webdriver import WebDriver
 from pages.question_page import QuestionsPage
-from selenium.webdriver.support import expected_conditions as EC
 from locators.questions_locators import ImportantQuestionLocators
 
 @pytest.mark.parametrize("question_locator, answer_locator, expected_answer", [
