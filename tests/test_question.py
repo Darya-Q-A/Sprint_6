@@ -1,4 +1,4 @@
-#import allure
+import allure
 import pytest
 from selenium.webdriver.firefox.webdriver import WebDriver
 from pages.question_page import QuestionsPage
@@ -15,7 +15,7 @@ from locators.questions_locators import ImportantQuestionLocators
     (ImportantQuestionLocators.OUTSIDE_MKAD_LOCATOR, ImportantQuestionLocators.ANSWER_OUTSIDE_MKAD_LOCATOR, "Да, обязательно. Всем самокатов! И Москве, и Московской области."),
 ])
 
-#@allure.title("Тест ожидаемых ответов на важные вопросы")
+@allure.title("Тест ожидаемых ответов на важные вопросы")
 def test_answer_on_question(driver, question_locator, answer_locator, expected_answer):
     questions_page = QuestionsPage(driver)
     questions_page.scroll_to_questions() 

@@ -1,4 +1,4 @@
-#import allure
+import allure
 from pages.base_page import BasePage
 from locators.order_locators import OrderLocators
 from locators.main_page_locators import MainPageLocators
@@ -13,36 +13,36 @@ class OrdersPage(BasePage):
         super().__init__(driver)
         self.data_generator = OrderDataGenerator()
 
-    #@allure.step("Кликнуть на логотип Яндекса")
+    @allure.step("Кликнуть на логотип Яндекса")
     def click_on_logo_yandex(self):
         self.click_on_element(MainPageLocators.LOGO_YANDEX_LOCATOR)
         self.driver.switch_to.window(self.driver.window_handles[1])
         WebDriverWait(self.driver, 30, poll_frequency=0.1).until(
             lambda driver: page_dzen in driver.current_url or "Дзен" in driver.title)
 
-    #@allure.step("Кликнуть на логотип «Самоката»")
+    @allure.step("Кликнуть на логотип «Самоката»")
     def click_on_logo_scooter(self):
         self.click_on_element(MainPageLocators.LOGO_SCOOTER_LOCATOR)
         WebDriverWait(self.driver, 20, poll_frequency=0.1).until(EC.url_contains(main_site))
 
-    #@allure.step("Кликнуть по верхней кнопке Заказать")
+    @allure.step("Кликнуть по верхней кнопке Заказать")
     def click_top_button_order(self):
         self.click_on_element(MainPageLocators.TOP_BUTTON_ORDER_LOCATOR)
         WebDriverWait(self.driver, 20, poll_frequency=0.1).until(EC.url_to_be(order_page))
 
-    #@allure.step("Кликнуть по нижней кнопке Заказать")
+    @allure.step("Кликнуть по нижней кнопке Заказать")
     def click_bottom_button_order(self):
         self.scroll_to_element(MainPageLocators.BOTTOM_BUTTON_ORDER_LOCATOR)
         self.click_on_element(MainPageLocators.BOTTOM_BUTTON_ORDER_LOCATOR)
         WebDriverWait(self.driver, 20, poll_frequency=0.1).until(EC.url_to_be(order_page))
 
-   #@allure.step("Кликнуть по станции метро")
+    @allure.step("Кликнуть по станции метро")
     def click_station(self, metro_station):
         locator = OrderLocators.STATION_METRO(metro_station)
         self.scroll_to_element(locator)
         self.click_on_element(locator)
 
-    #@allure.step("для закрытия календаря")
+    @allure.step("закрыть календарь")
     def close_calendar(self):
         try:
             self.driver.find_element(By.TAG_NAME, 'body').click()
@@ -50,7 +50,7 @@ class OrdersPage(BasePage):
             pass
 
        
-    #@allure.step("Заполнить форму заказа (для кого первая часть формы)")
+    @allure.step("Заполнить форму заказа (для кого первая часть формы)")
     def fill_order_form(self, name, surname, address, metro_locator, phone):
         self.send_keys_to_input(OrderLocators.NAME, name)
         self.send_keys_to_input(OrderLocators.SURNAME, surname)
@@ -62,7 +62,7 @@ class OrdersPage(BasePage):
         self.click_on_element(OrderLocators.NEXT_BUTTON)
 
 
-    #@allure.step("Заполнить форму заказа на сутки, цвет самоката черный (про аренду, вторая часть формы)")
+    @allure.step("Заполнить форму заказа на сутки, цвет самоката черный (про аренду, вторая часть формы)")
     def fill_order_form_on_one_day(self, date, order_comment):
         self.wait_for_element(OrderLocators.DATE)
         self.click_on_element(OrderLocators.DATE)
@@ -79,7 +79,7 @@ class OrdersPage(BasePage):
         self.wait_for_element(OrderLocators.SUCCESSFUL_ORDER)
 
         
-    #@allure.step("Заполнить форму заказа на 5 суток, цвет самоката серый (про аренду)")
+    @allure.step("Заполнить форму заказа на 5 суток, цвет самоката серый (про аренду)")
     def fill_order_form_on_five_day(self, date, order_comment):
         self.wait_for_element(OrderLocators.DATE)
         self.click_on_element(OrderLocators.DATE)
