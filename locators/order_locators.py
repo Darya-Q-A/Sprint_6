@@ -1,5 +1,4 @@
 from selenium.webdriver.common.by import By
-from helper import OrderDataGenerator
 
 
 class OrderLocators:
@@ -9,8 +8,6 @@ class OrderLocators:
     ADDRESS = (By.XPATH, "//input[@type='text' and @placeholder='* Адрес: куда привезти заказ']")  # поле адрес  
     METRO = (By.XPATH, "//input[@tabindex='0' and @placeholder='* Станция метро']") # поле Станция метро
     
-    #METRO_LUBYANKA = (By.XPATH, "//div[@class='Order_Text__2broi' and text()='Лубянка']") #станция Лубянка
-    #METRO_MITINO = (By.XPATH, "//div[@class='Order_Text__2broi' and text()='Митино']") #станция Митино
     PHONE = (By.XPATH, "//input[@type='text' and @placeholder='* Телефон: на него позвонит курьер']") # поле Телефон
     NEXT_BUTTON = (By.XPATH, "//button[@class='Button_Button__ra12g Button_Middle__1CSJM' and text()='Далее']") #кнопка далее
     
@@ -27,8 +24,14 @@ class OrderLocators:
     COMMENT_FOR_THE_COURIER = (By.XPATH, "//input[@type='text' and @placeholder='Комментарий для курьера']") #комментарий для курьера
     ORDER_BUTTON = (By.XPATH, "//div[@class='Order_Buttons__1xGrp']//button[text()='Заказать']") #кнопка заказать в форме заказа/аренды
 
-    ORDER_WINDOW = (By.CSS_SELECTOR, "div.Order_Modal__YZ-d3") #окно Хотите оформить заказ?
-    NO_BUTTON = (By.CSS_SELECTOR, "button.Button_Button__ra12g.Button_Middle__1CSJM.Button_Inverted__3IF-i") # кнопка "Нет" в окне Хотите оформить заказ?
-    YES_BUTTON = (By.CSS_SELECTOR, "button.Button_Button__ra12g.Button_Middle__1CSJM") # кнопка "Да" в окне Хотите оформить заказ?
+    ORDER_WINDOW = (By.CSS_SELECTOR, "div.Order_Modal__YZ-d3") # окно Хотите оформить заказ?
+    YES_BUTTON = (By.XPATH, "//button[text()='Да']") # кнопка "Да" в окне Хотите оформить заказ?
+    SUCCESSFUL_ORDER = (By.XPATH, "//button[text()='Посмотреть статус']") # кнопка посмотреть заказ в окне Заказ оформлен
+    
+    OVERLAY = (By.CSS_SELECTOR, ".Order_Overlay__3KW-T") #локатор для скрытия этого *** класса
+
+    Window_COOKIE = (By.ID, "rcc-confirm-button") # кнопка "да,все привыкли" в окне про печеньки
+   
+
 
 

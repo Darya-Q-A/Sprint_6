@@ -6,6 +6,7 @@ from selenium.webdriver.firefox.webdriver import WebDriver
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
+from selenium.common.exceptions import TimeoutException
 from helper import OrderDataGenerator  
 from curl import *
 
@@ -76,6 +77,9 @@ class OrdersPage(BasePage):
         self.send_keys_to_input(OrderLocators.COMMENT_FOR_THE_COURIER, order_comment)
         self.click_on_element(OrderLocators.ORDER_BUTTON)
         self.wait_for_element(OrderLocators.ORDER_WINDOW)
+        self.click_on_element(OrderLocators.YES_BUTTON)
+        self.wait_for_element(OrderLocators.SUCCESSFUL_ORDER)
+
         
     #@allure.step("Заполнить форму заказа на 5 суток, цвет самоката серый (про аренду)")
     def fill_order_form_on_five_day(self, date, order_comment):
@@ -85,10 +89,11 @@ class OrdersPage(BasePage):
         self.close_calendar()
         self.click_on_element(OrderLocators.RENTAL_PERIOD)
         self.scroll_to_element(OrderLocators.CHOICE_RENTAL_PERIOD_FIVE_DAY)
-        self.scroll_to_element(OrderLocators.CHOICE_RENTAL_PERIOD_FIVE_DAY)
         self.click_on_element(OrderLocators.CHOICE_RENTAL_PERIOD_FIVE_DAY)
         self.click_on_element(OrderLocators.SCOOTER_COLOR_GREY)
         self.send_keys_to_input(OrderLocators.COMMENT_FOR_THE_COURIER, order_comment)
         self.click_on_element(OrderLocators.ORDER_BUTTON)
         self.wait_for_element(OrderLocators.ORDER_WINDOW)
+        self.click_on_element(OrderLocators.YES_BUTTON)
+        self.wait_for_element(OrderLocators.SUCCESSFUL_ORDER)
 
