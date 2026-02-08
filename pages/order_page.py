@@ -14,27 +14,26 @@ class OrdersPage(BasePage):
         self.data_generator = OrderDataGenerator()
 
     @allure.step("Кликнуть на логотип Яндекса")
-    def click_on_logo_yandex(self):
+    def click_on_logo_yandex(self, page_dzen):
         self.click_on_element(MainPageLocators.LOGO_YANDEX_LOCATOR)
         self.driver.switch_to.window(self.driver.window_handles[1])
-        WebDriverWait(self.driver, 30, poll_frequency=0.1).until(
-            lambda driver: page_dzen in driver.current_url or "Дзен" in driver.title)
+        self.wait_for_url(page_dzen, timeout=30)
 
     @allure.step("Кликнуть на логотип «Самоката»")
-    def click_on_logo_scooter(self):
+    def click_on_logo_scooter(self, main_site):
         self.click_on_element(MainPageLocators.LOGO_SCOOTER_LOCATOR)
-        WebDriverWait(self.driver, 20, poll_frequency=0.1).until(EC.url_contains(main_site))
+        self.wait_for_url(main_site, timeout=20)
 
     @allure.step("Кликнуть по верхней кнопке Заказать")
     def click_top_button_order(self):
         self.click_on_element(MainPageLocators.TOP_BUTTON_ORDER_LOCATOR)
-        WebDriverWait(self.driver, 20, poll_frequency=0.1).until(EC.url_to_be(order_page))
+        self.wait_for_url(order_page, timeout=20)
 
     @allure.step("Кликнуть по нижней кнопке Заказать")
     def click_bottom_button_order(self):
         self.scroll_to_element(MainPageLocators.BOTTOM_BUTTON_ORDER_LOCATOR)
         self.click_on_element(MainPageLocators.BOTTOM_BUTTON_ORDER_LOCATOR)
-        WebDriverWait(self.driver, 20, poll_frequency=0.1).until(EC.url_to_be(order_page))
+        self.wait_for_url(order_page)
 
     @allure.step("Кликнуть по станции метро")
     def click_station(self, metro_station):

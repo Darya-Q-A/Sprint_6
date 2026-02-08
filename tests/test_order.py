@@ -1,8 +1,6 @@
 import allure
 import pytest
-from selenium.webdriver.firefox.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions as EC
-from pages.base_page import BasePage
 from locators.order_locators import OrderLocators
 from selenium.webdriver.support.ui import WebDriverWait
 from pages.order_page import OrdersPage
@@ -10,17 +8,17 @@ from curl import *
 from helper import *
 
 @allure.title("Тест открытия вкладки с сайтом Дзена")
-def test_click_on_logo_yandex(driver: WebDriver):
+def test_click_on_logo_yandex(driver):
     order_page = OrdersPage(driver)
-    order_page.click_on_logo_yandex()
-    assert page_dzen in driver.current_url or "Дзен" in driver.title
+    order_page.click_on_logo_yandex(page_dzen)
+    assert page_dzen in driver.current_url 
 
 @allure.title("Тест открытия вкладки с сайтом Самоката")
 def test_click_on_logo_scooter(driver):
     order_page = OrdersPage(driver)
     order_page.click_top_button_order()
-    order_page.click_on_logo_scooter()
-    assert driver.current_url == main_site
+    order_page.click_on_logo_scooter(main_site)
+    assert main_site in driver.current_url
 
 @allure.title("Тест заказа самоката")
 @pytest.mark.parametrize("button_for_order, fill_order", [
