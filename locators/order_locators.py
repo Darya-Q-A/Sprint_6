@@ -3,6 +3,11 @@ from selenium.webdriver.common.by import By
 
 class OrderLocators:
 
+    # Функция для поиска элемента с нужной станцией метро
+    @staticmethod
+    def STATION_METRO(metro_station):
+        return (By.XPATH, f"//div[@class='Order_Text__2broi' and text()='{metro_station}']")
+    
     Window_COOKIE = (By.ID, "rcc-confirm-button") # кнопка "да,все привыкли" в окне про печеньки
        
     NAME = (By.XPATH, "//input[@type='text' and @placeholder='* Имя']")  #поле имя в форме заказа 

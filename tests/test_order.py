@@ -1,8 +1,8 @@
 import allure
 import pytest
 from locators.order_locators import OrderLocators
-from selenium.webdriver.support.ui import WebDriverWait
 from pages.order_page import OrdersPage
+from faker import Faker
 from curl import *
 from helper import *
 
@@ -32,8 +32,10 @@ class TestOrder:
     def test_order_scooter(self, driver, button_for_order, fill_order):
         order_page = OrdersPage(driver)
         button_for_order(order_page)
-        name, surname, address, metro_locator, phone, date, order_comment = order_page.data_generator.generate_data_for_order() #генерация тестовые данные
+        name, surname, address, metro_station, phone, date, order_comment = order_page.data_generator.generate_data_for_order() #генерация тестовые данные
+        metro_locator = OrderLocators.STATION_METRO(metro_station) #генерация локатора для станции метро (метод берет из order_locators)
         order_page.fill_order_form(name, surname, address, metro_locator, phone)
         getattr(order_page, fill_order)(date, order_comment)
-        assert order_page.wait_for_window_of_order().is_displayed()
+        success_element = order_page.wait_for_window_of_order()
+        assert success_element is not None and success_element.is_displayed()
 

@@ -2,9 +2,6 @@ import allure
 from pages.base_page import BasePage
 from locators.order_locators import OrderLocators
 from locators.main_page_locators import MainPageLocators
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.common.by import By
 from helper import OrderDataGenerator  
 from curl import *
 

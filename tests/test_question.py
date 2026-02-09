@@ -1,6 +1,5 @@
 import allure
 import pytest
-from selenium.webdriver.firefox.webdriver import WebDriver
 from pages.question_page import QuestionsPage
 from locators.questions_locators import ImportantQuestionLocators
 
