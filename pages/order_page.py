@@ -29,6 +29,10 @@ class OrdersPage(BasePage):
         self.click_on_element(MainPageLocators.TOP_BUTTON_ORDER_LOCATOR)
         self.wait_for_url(order_page, timeout=20)
 
+    @allure.step("Закрыть окно с cookies")
+    def close_window_cookies(self):
+        self.click_on_element(OrderLocators.Window_COOKIE)
+
     @allure.step("Кликнуть по нижней кнопке Заказать")
     def click_bottom_button_order(self):
         self.scroll_to_element(MainPageLocators.BOTTOM_BUTTON_ORDER_LOCATOR)
@@ -47,6 +51,7 @@ class OrdersPage(BasePage):
        
     @allure.step("Заполнить форму заказа (для кого первая часть формы)")
     def fill_order_form(self, name, surname, address, metro_locator, phone):
+        self.close_window_cookies()
         self.send_keys_to_input(OrderLocators.NAME, name)
         self.send_keys_to_input(OrderLocators.SURNAME, surname)
         self.send_keys_to_input(OrderLocators.ADDRESS, address)

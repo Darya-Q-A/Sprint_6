@@ -15,16 +15,7 @@ def driver():
     options.add_argument("--height=900")
     #options.headless = True
     browser = webdriver.Firefox(options=options)
-    #browser = webdriver.Edge() #это на случай, если у вас тоже после вопроса о желании заказать нет модального окна об успешном заказе
+    #browser = webdriver.Edge() #альтернатива для Edge (на случай проблем)
     browser.get(main_site)
-   
-    #закрываем окно с печеньками
-    try:
-        Window_COOKIE = (By.ID, "rcc-confirm-button") # кнопка "да,все привыкли" в окне про печеньки
-        WebDriverWait(browser, 10).until(EC.element_to_be_clickable(Window_COOKIE)).click()
-        print("Окно с куками закрыто!")
-    except Exception as e:
-        print(f"Ошибка при закрытии окна с куками: {e}")
-
     yield browser
     browser.quit()

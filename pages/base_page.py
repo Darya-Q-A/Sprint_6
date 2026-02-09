@@ -23,7 +23,10 @@ class BasePage:
     def wait_for_url(self, keyword, timeout=TIMEOUT):
         WebDriverWait(self.driver, timeout, poll_frequency=0.1).until(
             lambda driver: keyword in driver.current_url)
-    
+        
+    '''@allure.step("Подождать кликабельности элемента")
+    def wait_for_click(self, locator, timeout=TIMEOUT):         
+        WebDriverWait(self.driver, timeout).until(EC.element_to_be_clickable(locator))'''
      
 
     @allure.step("Скролл до элемента") 
