@@ -94,4 +94,9 @@ class OrdersPage(BasePage):
         self.wait_for_element(OrderLocators.ORDER_WINDOW)
         self.click_on_element(OrderLocators.YES_BUTTON)
         self.wait_for_element(OrderLocators.SUCCESSFUL_ORDER)
+    
+    @allure.step("Подождать видимости окна успешного заказа")
+    def wait_for_window_of_order(self):
+        return self.wait_for_element(OrderLocators.SUCCESSFUL_ORDER)
+       
 
